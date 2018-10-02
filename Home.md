@@ -1,3 +1,3 @@
 Wallets:
-* MetaMask
-* MEW
+* [MetaMask](https://github.com/iolitelabs/wiki/wiki/MetaMask)
+* [MEW](https://github.com/iolitelabs/wiki/wiki/MEW)
