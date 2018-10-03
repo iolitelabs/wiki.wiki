@@ -5,7 +5,7 @@
 
 2. Enter the one of the RPC connection urls.
 * IOlite Main Network: ```https://net.iolite.io```
-* IOlite Sia Network: ```https://sia.node.iolite.io```
+* IOlite Sia Network (testnet): ```https://sia.node.iolite.io```
 
 ![metamask iolite rpc config](https://raw.githubusercontent.com/iolitelabs/wiki/master/assets/imgs/getting-started/wallets/metamask-iolite-rpc.gif)
 
