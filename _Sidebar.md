@@ -4,7 +4,7 @@
       * [MEW](https://github.com/iolitelabs/wiki/wiki/MEW)      
       * [mycrypto](https://github.com/iolitelabs/wiki/wiki/mycrypto)
 * Technology
-  * Trustless Blockchain
-    * [Intro](https://github.com/iolitelabs/wiki/wiki/TrustlessIntro)
+  * Trustful Blockchain
+    * [Intro](https://github.com/iolitelabs/wiki/wiki/TrustfulBlockchain)
     * [Business Contracts](https://github.com/iolitelabs/wiki/wiki/BusinessContracts)
     * [Trust Contracts](https://github.com/iolitelabs/wiki/wiki/TrustContracts)
