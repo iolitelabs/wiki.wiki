@@ -38,4 +38,6 @@ For more information about the base fields, see the official JSON-RPC doc [eth_s
 * ... base fields
 * ```metaLogs```: ```Array``` - Array of **metaLog {to, value}** objects, which this transaction generated. *Note: the current implementation supports only 1 object in the array*
   * ```to```: ```DATA```, 20 Bytes - The address the meta-transaction of Business contract is directed to.
-  * ```value```: ```QUANTITY``` - Integer of the value sent with this meta-transaction
+  * ```value```: ```QUANTITY``` - Integer of the value sent with this meta-transaction. **This must be less than the *metadataLimit* otherwise the transaction will be completely rejected**.
+
+Requirements for a **Business Contract** are described [here](https://github.com/iolitelabs/wiki/wiki/BusinessContracts), details of the publication of **Trust Contracts** are [here](https://github.com/iolitelabs/wiki/wiki/TrustContracts).
