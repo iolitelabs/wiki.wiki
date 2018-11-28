@@ -4,4 +4,37 @@ The **Business Contract** allows additional control over transactions in the blo
 
 ### Business Contract implementation requirements
 
-A **Business Contract** is a regular contract that is not very different from other contracts. At the moment there is only one strict interface requirement. This must have at least one function that can be called via an additional `metadata` field in the [transaction body](https://github.com/iolitelabs/wiki/wiki/TrustfulBlockchain#innovations). It is important to keep the correct signature, specifically the type of the return value. It must be **(address, uint256)** where first parameter (address) is the address to which additional value should be transferred from the sender and second parameter (uint256) is the value for the transfer which should not exceed the `metadataLimit` otherwise the whole transaction will be returned without spending these funds **(!)**
+A **Business Contract** is a regular contract that is not very different from other contracts. At the moment there is only one strict interface requirement. This must have at least one function that can be called via an additional `metadata` field in the [transaction body](https://github.com/iolitelabs/wiki/wiki/TrustfulBlockchain#innovations). It is important to keep the correct signature, specifically the type of the return value. It must be **(address, uint256)** where first parameter (address) is the address to which additional value should be transferred from the sender and second parameter (uint256) is the value for the transfer which should not exceed the `metadataLimit` otherwise the whole transaction will be returned **without spending these funds**
+
+```solidity
+function getInvoice (string memory _text) public view
+returns (address, uint256)
+{
+    return (address(this), bytes(_text).length * 0.001 ether);
+}
+```
+**Notice: When you designing a Business Contract, keep in mind that the functions sent in the `metadata` field are executed in the _read-only EVM instance_ and do not change the state of the contract!**
+
+### Example
+Subscription Business Contract. Customers who have paid in advance receive cheaper service. This contract is minimized to demonstrate the function `getInvoice` and does not contain a greater logical load.
+
+```solidity
+pragma solidity ^0.5.0;
+
+contract SubscriptionBusiness {
+    mapping (address => uint256) public subscribers;
+
+    function () external payable {
+        subscribers[msg.sender] += msg.value;
+    }
+
+    function getInvoice () public view
+    returns (address, uint256)
+    {
+        if (subscribers[msg.sender] >= 1 ether) {
+            return (address(this), 0.1 ether);
+        } 
+        return (address(this), 0.2 ether);
+    }
+}
+```
