@@ -7,6 +7,7 @@
 * ```metadata```: ```ARRAY``` - Array of [rlp-serialized](https://github.com/ethereum/wiki/wiki/RLP) function call to business contract **[address, input]**
   * ```address```: ```DATA``` - 20 Bytes - The address of the Business Contract (responsible for validation)
   * ```input```: ```DATA``` - Hash of the Business Contract method signature and encoded parameters. For details see [Ethereum Contract ABI](https://solidity.readthedocs.io/en/develop/abi-spec.html)
+* ```metadataLimit```: ```QUANTITY``` - Integer of the **iLT** provided for the metadata execution by Business Contract
 
 The first step is to form a call to the function of a selected **Business Contract**. For example, take a function from [here](https://github.com/iolitelabs/wiki/wiki/BusinessContracts#business-contract-implementation-requirements).
 
